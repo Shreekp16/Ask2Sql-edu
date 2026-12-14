@@ -25,12 +25,8 @@ Natural language to SQL for student performance analytics (FastAPI, SQLAlchemy, 
 
 ## 🚀 Live Demo
 
-| | Link |
-|---|---|
-| 🌐 Frontend | https://ask2sql-edu-frontend.onrender.com |
-| ⚙️ Backend | https://ask2sql-edu-backend.onrender.com |
-| 📘 Swagger | https://ask2sql-edu-backend.onrender.com/docs |
-| ❤️ Health | https://ask2sql-edu-backend.onrender.com/health |
+ https://ask2sql-edu-frontend.onrender.com 
+
 
 *On Render's free plan the first request after idle can take up to a minute.*
 
