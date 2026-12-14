@@ -11,7 +11,6 @@ app = FastAPI(
     redoc_url="/redoc"
 )
 
-# Allow requests from the deployed frontend
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
@@ -22,9 +21,8 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Register API routes
 app.include_router(student_router)
-app.include_router(query_router)
+app.include_router(query_router, prefix="/api")
 
 
 @app.get("/")
