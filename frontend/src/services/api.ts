@@ -1,4 +1,3 @@
-
 export type QueryResponse = {
   question: string;
   generated_sql: string;
