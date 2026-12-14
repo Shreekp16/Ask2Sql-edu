@@ -1,3 +1,4 @@
+
 export type QueryResponse = {
   question: string;
   generated_sql: string;
@@ -6,19 +7,45 @@ export type QueryResponse = {
   open_ui_dsl: string | null;
 };
 
-export const query = async (question: string): Promise<QueryResponse> => {
-  const response = await fetch('/api/query', {
+const API_URL = (
+  import.meta.env.VITE_API_URL ||
+  'https://ask2sql-edu-backend.onrender.com'
+).replace(/\/$/, '');
+
+export const query = async (
+  question: string
+): Promise<QueryResponse> => {
+  const response = await fetch(`${API_URL}/api/query`, {
     method: 'POST',
     headers: {
-      'Content-Type': 'application/json'
+      'Content-Type': 'application/json',
     },
-    body: JSON.stringify({ question })
+    body: JSON.stringify({ question }),
   });
 
-  if (!response.ok) {
-    const error = await response.json().catch(() => ({ detail: 'Unknown error' }));
-    throw new Error(error.detail || 'Query request failed');
+  const responseText = await response.text();
+
+  let data: any;
+
+  try {
+    data = responseText ? JSON.parse(responseText) : null;
+  } catch {
+    throw new Error(
+      `Invalid backend response. HTTP Status: ${response.status}`
+    );
   }
 
-  return response.json();
+  if (!response.ok) {
+    throw new Error(
+      data?.detail ||
+      data?.message ||
+      `Request failed: ${response.status}`
+    );
+  }
+
+  if (!data) {
+    throw new Error('Backend returned an empty response.');
+  }
+
+  return data as QueryResponse;
 };
