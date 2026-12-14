@@ -107,7 +107,7 @@ Tests: `pip install -r requirements-dev.txt && pytest`
 
 | Variable | Where | Notes |
 |---|---|---|
-| `GROQ_API_KEY` | backend | `your_groq_api_key` — never commit it |
+| `GROQ_API_KEY` | backend | `your_groq_api_key`  |
 | `CORS_ORIGINS` | backend | Frontend URL(s), e.g. `https://ask2sql-edu-frontend.onrender.com` |
 | `EXECUTION_MODE` | backend | `read_only` (default) · `data_modification` · `admin` |
 | `QUERY_TIMEOUT_SECONDS`, `MAX_RESULT_ROWS` | backend | Default `10`, `1000` |
