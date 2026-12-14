@@ -191,8 +191,36 @@ LLM SQL is treated as untrusted: SQLGlot AST validation (single `SELECT`, real t
 
 PostgreSQL/MySQL testing · SQL editor with syntax highlighting · full test suite and CI · proper authentication (OIDC/JWT) · query caching · CSV/PDF export · query explanation · conversational follow-ups · monitoring.
 
-## 🤝 Contributing
+## 📫 Connect With Me
 
-Fork → branch → make changes with tests (`pytest`, `npm run build`) → open a pull request. Never commit secrets.
+<div align="center">
+
+<a href="mailto:shreenathkp16@gmail.com">
+  <img src="https://img.shields.io/badge/Gmail-EA4335?style=for-the-badge&logo=gmail&logoColor=white"/>
+</a>
+
+<a href="https://www.linkedin.com/in/shreenath-pangal-82b4103a8">
+  <img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white"/>
+</a>
+
+<a href="https://github.com/Shreekp16">
+  <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white"/>
+</a>
+
+<a href="https://shreenath-pangal.netlify.app/">
+  <img src="https://img.shields.io/badge/Portfolio-00C7B7?style=for-the-badge&logo=googlechrome&logoColor=white"/>
+</a>
+
+</div>
+
+---
+
+<div align="center">
+
+### ⭐ Thanks for Visiting My Profile!
+
+*If you like my work, consider giving a ⭐ to my repositories.*
+
+</div>
 
 <div align="center"><img src="https://capsule-render.vercel.app/api?type=waving&color=0:6366f1,100:0f172a&height=100&section=footer" /></div>
