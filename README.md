@@ -29,8 +29,6 @@ Natural language to SQL for student performance analytics (FastAPI, SQLAlchemy, 
 
 [![Open Live Demo](https://img.shields.io/badge/%E2%96%B6%20Open%20Live%20Demo-ask2sql--edu--frontend.onrender.com-6366f1?style=for-the-badge&logo=render&logoColor=white)](https://ask2sql-edu-frontend.onrender.com)
 
-[🌐 **Frontend**](https://ask2sql-edu-frontend.onrender.com) &nbsp;·&nbsp;
-
 </div>
 
 ## 🎯 Overview
