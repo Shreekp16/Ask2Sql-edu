@@ -81,45 +81,6 @@ flowchart LR
 - **AI:** Groq API (default `openai/gpt-oss-120b`)
 - **Database:** SQLite · **Tests:** pytest · **Deploy:** Render, GitHub
 
-## 📡 API
-
-| Method | Endpoint | Purpose |
-|---|---|---|
-| `GET` | `/` · `/health` | Info and health check |
-| `GET` | `/students` | Marks joined across tables |
-| `POST` | `/query` · `/api/query` | Question → SQL → dashboard |
-| `POST` | `/query/sql` | Validate and run reviewed SQL |
-| `POST` | `/query/confirm` | Confirm a write (disabled by default) |
-| `GET` | `/schema` · `/auth/me` | Live schema · current role and mode |
-| `GET` | `/docs` | Swagger UI |
-
-```json
-// POST /api/query
-{ "question": "Show top 10 students by marks" }
-```
-
-```json
-{
-  "question": "Show top 10 students by marks",
-  "generated_sql": "SELECT s.student_name, ROUND(AVG(m.marks), 2) AS average_marks FROM students s JOIN student_marks m ON ... LIMIT 10",
-  "dialect": "sqlite",
-  "execution_ms": 0.56,
-  "columns": [{ "name": "student_name", "type": "text" }, { "name": "average_marks", "type": "number" }],
-  "result": [{ "student_name": "Brian Ramirez", "average_marks": 91.27 }, "..."],
-  "ui_plan": { "layout": "dashboard", "components": ["KPI", "HorizontalBarChart", "Table"] },
-  "open_ui_dsl": "kpiCard = Card([...])\n...\nroot = Stack([...])"
-}
-```
-
-| Field | Meaning |
-|---|---|
-| `generated_sql` / `executed_sql` | SQL from the LLM / the validated, normalised SQL that actually ran |
-| `dialect`, `execution_ms` | SQL dialect and execution time |
-| `validation`, `execution` | Validation result; status, row count, truncation |
-| `columns`, `result` | Column names with types; rows |
-| `ui_plan`, `open_ui_dsl` | Validated dashboard plan; DSL the React renderer draws |
-
-Errors are always JSON: `400` bad input/DB error · `403` not permitted · `422` failed validation · `502` LLM unavailable · `504` timeout.
 
 ## 💻 Local Setup
 
