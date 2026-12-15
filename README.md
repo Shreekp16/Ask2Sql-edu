@@ -80,23 +80,33 @@ flowchart LR
 
 
 ## 💻 Local Setup
+### 1. Run Backend
 
-Needs Python 3.12, Node.js 18+, Git and a [Groq API key](https://console.groq.com). Run from the project root.
+Open the VS Code terminal (`Ctrl + ``):
 
 ```bash
-# Backend
-git clone https://github.com/<your-username>/<your-repo>.git && cd <your-repo>
-python -m venv venv && source venv/bin/activate      # Windows: venv\Scripts\activate
+python -m venv venv
+venv\Scripts\activate
 pip install -r requirements.txt
-cp .env.example .env                                  # set GROQ_API_KEY inside
-alembic upgrade head                                  # create / migrate the schema
-python -m backend.app.database.seed                   # seed sample data if empty
-uvicorn backend.app.main:app --reload --port 8000     # Swagger: http://localhost:8000/docs
+copy .env.example .env
 ```
 
+Add your `GROQ_API_KEY` to `.env`, then run:
+
 ```bash
-# Frontend (new terminal)
-cd frontend && npm install && npm run dev             # http://localhost:4173
+alembic upgrade head
+python -m backend.app.database.seed
+uvicorn backend.app.main:app --reload --port 8000
+```
+
+### 2. Run Frontend
+
+Open a **new VS Code terminal**:
+
+```bash
+cd frontend
+npm install
+npm run dev
 ```
 
 Tests: `pip install -r requirements-dev.txt && pytest`
